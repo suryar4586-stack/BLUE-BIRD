@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Blue Bird Matriculation Higher Secondary School, Palladam - Excellence in Education & Character Building">
+<title>Blue Bird Matric Hr. Sec. School | Palladam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --navy: #0A3D62;
+  --navy-dark: #072d47;
+  --navy-mid: #0e4f7f;
+  --sky: #1B8FD4;
+  --sky-light: #5AB4E8;
+  --sky-pale: #E8F4FD;
+  --gold: #F0A500;
+  --gold-light: #FFC740;
+  --white: #ffffff;
+  --off-white: #F7FAFD;
+  --text: #1a2a3a;
+  --text-muted: #6B7E8F;
+  --border: #dde8f0;
+  --shadow-sm: 0 2px 12px rgba(10,61,98,0.08);
+  --shadow-md: 0 8px 32px rgba(10,61,98,0.13);
+  --shadow-lg: 0 20px 60px rgba(10,61,98,0.18);
+  --radius: 12px;
+  --radius-lg: 20px;
+  --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ===== ANNOUNCEMENT BANNER ===== */
+.announcement-bar {
+  background: linear-gradient(90deg, var(--gold) 0%, #ffb930 100%);
+  color: var(--navy-dark);
+  text-align: center;
+  padding: 9px 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  position: relative;
+  z-index: 1001;
+}
+.announcement-bar .marquee-wrap { overflow: hidden; }
+.ann-inner { display: inline-flex; align-items: center; gap: 14px; }
+.ann-badge {
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 30px;
+  padding: 2px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(10,61,98,0.97);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 2px 24px rgba(10,61,98,0.22);
+  transition: var(--transition);
+}
+.nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; }
+.logo-icon {
+  width: 46px; height: 46px;
+  background: linear-gradient(135deg, var(--sky-light), var(--gold));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 16px rgba(240,165,0,0.25);
+  flex-shrink: 0;
+}
+.logo-text { line-height: 1.15; }
+.logo-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 0.3px;
+}
+.logo-sub {
+  font-size: 0.68rem;
+  color: var(--sky-light);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.85);
+  font-size: 0.83rem;
+  font-weight: 500;
+  padding: 7px 13px;
+  border-radius: 8px;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.nav-links a:hover { background: rgba(255,255,255,0.1); color: var(--white); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--gold), #ffb930) !important;
+  color: var(--navy-dark) !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+  padding: 8px 16px !important;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(240,165,0,0.4); }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 6px;
+  border: none;
+  background: none;
+}
+.hamburger span {
+  width: 24px; height: 2.5px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: var(--transition);
+  display: block;
+}
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--navy-dark);
+  z-index: 2000;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: var(--white);
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 12px 40px;
+  border-radius: 10px;
+  transition: var(--transition);
+}
+.mobile-menu a:hover { background: rgba(255,255,255,0.1); }
+.mobile-close {
+  position: absolute; top: 20px; right: 24px;
+  color: var(--white); font-size: 1.8rem;
+  cursor: pointer; border: none; background: none;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--navy-dark);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(10,61,98,0.94) 0%, rgba(7,45,71,0.88) 50%, rgba(14,79,127,0.82) 100%),
+    url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1600&q=80') center/cover no-repeat;
+  z-index: 0;
+}
+.hero-pattern {
+  position: absolute; inset: 0; z-index: 1;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(27,143,212,0.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(240,165,0,0.08) 0%, transparent 40%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 24px 60px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 60px;
+  align-items: center;
+  width: 100%;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(240,165,0,0.15);
+  border: 1px solid rgba(240,165,0,0.35);
+  color: var(--gold-light);
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 10px;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+.hero-title-tamil {
+  font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+  color: var(--sky-light);
+  font-weight: 500;
+  margin-bottom: 20px;
+  animation: fadeUp 0.7s 0.15s ease both;
+}
+.hero-tagline {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.75);
+  max-width: 520px;
+  margin-bottom: 36px;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+.hero-tagline span { color: var(--gold-light); font-weight: 600; }
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), #ffb930);
+  color: var(--navy-dark);
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 14px 28px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 20px rgba(240,165,0,0.35);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(240,165,0,0.45); }
+.btn-outline {
+  background: rgba(255,255,255,0.08);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 14px 28px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.6); }
+.hero-stats {
+  display: flex;
+  gap: 28px;
+  margin-top: 44px;
+  animation: fadeUp 0.7s 0.4s ease both;
+}
+.hero-stat { }
+.hero-stat-num {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 0.73rem;
+  color: rgba(255,255,255,0.6);
+  margin-top: 2px;
+  letter-spacing: 0.3px;
+}
+.hero-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  backdrop-filter: blur(20px);
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+.hero-card-title {
+  color: var(--gold-light);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.hero-info-item:last-child { border-bottom: none; }
+.info-icon {
+  width: 38px; height: 38px;
+  background: rgba(27,143,212,0.2);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.info-label {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.info-val {
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-top: 1px;
+}
+.info-val a { color: var(--sky-light); }
+
+/* INFO STRIP */
+.info-strip {
+  background: var(--sky-pale);
+  border-bottom: 2px solid var(--border);
+}
+.info-strip-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+.strip-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 28px;
+  border-right: 1px solid var(--border);
+  flex: 1;
+  justify-content: center;
+}
+.strip-item:last-child { border-right: none; }
+.strip-icon { font-size: 1.4rem; }
+.strip-text-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.strip-text-val { font-size: 0.92rem; font-weight: 600; color: var(--navy); }
+
+/* ===== SECTIONS ===== */
+section { padding: 90px 24px; }
+.section-inner { max-width: 1280px; margin: 0 auto; }
+.section-label {
+  display: inline-block;
+  background: var(--sky-pale);
+  color: var(--sky);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 30px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(27,143,212,0.2);
+}
+.section-title {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.section-sub {
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 540px;
+  line-height: 1.7;
+}
+.divider {
+  width: 52px; height: 4px;
+  background: linear-gradient(90deg, var(--sky), var(--gold));
+  border-radius: 2px;
+  margin: 18px 0 28px;
+}
+
+/* ===== ABOUT ===== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+  margin-top: 60px;
+}
+.about-img-wrap {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.about-img-wrap img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+}
+.about-badge-overlay {
+  position: absolute;
+  bottom: 24px; left: 24px;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 16px 22px;
+  box-shadow: var(--shadow-md);
+}
+.about-badge-num { font-size: 2rem; font-weight: 900; color: var(--gold-light); line-height: 1; }
+.about-badge-text { font-size: 0.78rem; color: rgba(255,255,255,0.7); }
+.values-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 28px;
+}
+.value-card {
+  background: var(--sky-pale);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex; align-items: center; gap: 12px;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+.value-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.value-icon { font-size: 1.4rem; }
+.value-name { font-weight: 700; font-size: 0.88rem; color: var(--navy); }
+.value-desc { font-size: 0.75rem; color: var(--text-muted); }
+.principal-card {
+  background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-top: 24px;
+  color: var(--white);
+  display: flex; gap: 18px; align-items: flex-start;
+}
+.principal-avatar {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  flex-shrink: 0;
+  border: 2px solid var(--gold);
+}
+.principal-quote {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.7;
+  font-style: italic;
+}
+.principal-name { font-weight: 700; font-size: 0.92rem; color: var(--gold-light); margin-top: 8px; }
+.principal-role { font-size: 0.75rem; color: rgba(255,255,255,0.5); }
+
+/* ===== VISION MISSION ===== */
+.vm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 40px;
+}
+.vm-card {
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+}
+.vm-card.vision {
+  background: linear-gradient(135deg, var(--navy) 0%, #0e5a9a 100%);
+  color: var(--white);
+}
+.vm-card.mission {
+  background: var(--sky-pale);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+}
+.vm-icon { font-size: 2.2rem; margin-bottom: 16px; }
+.vm-title { font-weight: 800; font-size: 1.15rem; margin-bottom: 10px; }
+.vm-text { font-size: 0.9rem; line-height: 1.75; opacity: 0.85; }
+.vm-card.vision .vm-text { color: rgba(255,255,255,0.8); }
+.vm-card.mission .vm-text { color: var(--text-muted); }
+
+/* ===== ACADEMICS ===== */
+.academics { background: var(--off-white); }
+.grade-tabs {
+  display: flex; gap: 10px;
+  flex-wrap: wrap;
+  margin: 32px 0 28px;
+}
+.grade-tab {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  color: var(--text-muted);
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.grade-tab.active, .grade-tab:hover {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+.academics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 16px;
+}
+.dept-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 28px;
+  border: 1.5px solid var(--border);
+  transition: var(--transition);
+  cursor: pointer;
+}
+.dept-card:hover { border-color: var(--sky); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.dept-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+.dept-card:nth-child(1) .dept-icon { background: rgba(27,143,212,0.1); }
+.dept-card:nth-child(2) .dept-icon { background: rgba(240,165,0,0.1); }
+.dept-card:nth-child(3) .dept-icon { background: rgba(10,61,98,0.1); }
+.dept-card:nth-child(4) .dept-icon { background: rgba(46,204,113,0.1); }
+.dept-card:nth-child(5) .dept-icon { background: rgba(155,89,182,0.1); }
+.dept-card:nth-child(6) .dept-icon { background: rgba(231,76,60,0.1); }
+.dept-name { font-weight: 700; font-size: 1rem; color: var(--navy); margin-bottom: 6px; }
+.dept-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.65; }
+
+/* ===== FACILITIES ===== */
+.facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 44px;
+}
+.facility-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+.facility-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+.facility-img {
+  height: 170px;
+  background: linear-gradient(135deg, var(--navy), var(--sky));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.facility-img::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(10,61,98,0.6) 0%, rgba(27,143,212,0.4) 100%);
+}
+.facility-img span { position: relative; z-index: 1; }
+.facility-body { padding: 20px; }
+.facility-name { font-weight: 700; color: var(--navy); font-size: 1rem; margin-bottom: 6px; }
+.facility-desc { font-size: 0.82rem; color: var(--text-muted); }
+
+/* ===== ADMISSIONS ===== */
+.admissions { background: var(--off-white); }
+.admissions-inner {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 60px;
+  align-items: start;
+  margin-top: 50px;
+}
+.steps { display: flex; flex-direction: column; gap: 0; }
+.step {
+  display: flex;
+  gap: 20px;
+  padding-bottom: 32px;
+  position: relative;
+}
+.step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 20px; top: 44px;
+  width: 2px; height: calc(100% - 12px);
+  background: linear-gradient(to bottom, var(--sky), rgba(27,143,212,0.1));
+}
+.step-num {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, var(--navy), var(--sky));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white);
+  font-weight: 800;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(27,143,212,0.3);
+}
+.step-content { padding-top: 8px; }
+.step-title { font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.step-desc { font-size: 0.85rem; color: var(--text-muted); }
+.docs-list { margin-top: 28px; }
+.docs-title { font-weight: 700; color: var(--navy); margin-bottom: 14px; font-size: 1rem; }
+.doc-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.87rem;
+}
+.doc-item:last-child { border-bottom: none; }
+.doc-item::before {
+  content: '✓';
+  width: 22px; height: 22px;
+  background: rgba(27,143,212,0.12);
+  color: var(--sky);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.form-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 34px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  position: sticky;
+  top: 90px;
+}
+.form-title { font-weight: 800; color: var(--navy); font-size: 1.2rem; margin-bottom: 6px; }
+.form-sub { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 24px; }
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.87rem;
+  color: var(--text);
+  transition: var(--transition);
+  background: var(--off-white);
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--sky);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(27,143,212,0.1);
+}
+.form-group textarea { resize: vertical; min-height: 90px; }
+.form-submit {
+  width: 100%;
+  background: linear-gradient(135deg, var(--navy), var(--sky));
+  color: var(--white);
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 6px;
+}
+.form-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(10,61,98,0.3); }
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 20px;
+  color: var(--sky);
+  font-weight: 600;
+}
+
+/* ===== GALLERY ===== */
+.gallery-filters {
+  display: flex; gap: 10px;
+  flex-wrap: wrap;
+  margin: 30px 0 24px;
+}
+.filter-btn {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  color: var(--text-muted);
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--navy); color: var(--white); border-color: var(--navy);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.gallery-item {
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, var(--navy), var(--sky));
+}
+.gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; min-height: 280px; }
+.gallery-item:nth-child(5) { grid-column: span 2; aspect-ratio: auto; min-height: 140px; }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,61,98,0.85), transparent);
+  opacity: 0;
+  transition: var(--transition);
+  display: flex; align-items: flex-end; padding: 16px;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-caption { color: var(--white); font-size: 0.82rem; font-weight: 600; }
+.gallery-emoji { font-size: 3rem; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0.6; }
+.gallery-item:nth-child(1) .gallery-emoji { font-size: 5rem; }
+
+/* ===== TESTIMONIALS ===== */
+.testimonials { background: var(--off-white); }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 44px;
+}
+.testimonial-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  position: relative;
+}
+.testimonial-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.testimonial-quote-icon {
+  font-size: 2.5rem;
+  color: var(--sky-light);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.testimonial-text {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), var(--sky));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.author-name { font-weight: 700; font-size: 0.9rem; color: var(--navy); }
+.author-role { font-size: 0.75rem; color: var(--text-muted); }
+.stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 12px; }
+
+/* ===== CONTACT ===== */
+.contact { background: var(--navy-dark); color: var(--white); }
+.contact .section-title { color: var(--white); }
+.contact .section-sub { color: rgba(255,255,255,0.6); }
+.contact .section-label { background: rgba(27,143,212,0.15); color: var(--sky-light); border-color: rgba(27,143,212,0.3); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: start;
+  margin-top: 50px;
+}
+.contact-info { display: flex; flex-direction: column; gap: 20px; }
+.contact-item {
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.contact-icon {
+  width: 50px; height: 50px;
+  background: rgba(27,143,212,0.15);
+  border: 1px solid rgba(27,143,212,0.3);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.contact-item-label { font-size: 0.75rem; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.5px; }
+.contact-item-val { color: var(--white); font-weight: 500; font-size: 0.95rem; margin-top: 3px; }
+.contact-item-val a { color: var(--sky-light); }
+.contact-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.btn-contact {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  border: 1.5px solid;
+}
+.btn-contact.primary-contact {
+  background: var(--sky);
+  color: var(--white);
+  border-color: var(--sky);
+}
+.btn-contact.primary-contact:hover { background: var(--sky-light); }
+.btn-contact.outline-contact {
+  background: transparent;
+  color: rgba(255,255,255,0.85);
+  border-color: rgba(255,255,255,0.25);
+}
+.btn-contact.outline-contact:hover { background: rgba(255,255,255,0.08); }
+.map-embed {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.map-embed iframe { width: 100%; height: 360px; border: none; display: block; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: #040f1a;
+  color: rgba(255,255,255,0.75);
+  padding: 60px 24px 0;
+}
+.footer-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.footer-logo-name { color: var(--white); font-weight: 800; font-size: 1.05rem; margin-top: 12px; }
+.footer-logo-sub { color: var(--sky-light); font-size: 0.75rem; }
+.footer-desc { font-size: 0.83rem; line-height: 1.7; margin-top: 14px; }
+.footer-social { display: flex; gap: 10px; margin-top: 18px; }
+.social-btn {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.social-btn:hover { background: var(--sky); }
+.footer-col-title {
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.6);
+  transition: var(--transition);
+}
+.footer-links a:hover { color: var(--sky-light); padding-left: 4px; }
+.footer-bottom {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.35);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ===== NEWS SECTION ===== */
+.news { }
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 44px;
+}
+.news-card {
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  background: var(--white);
+  transition: var(--transition);
+}
+.news-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.news-img {
+  height: 150px;
+  background: linear-gradient(135deg, var(--navy), var(--sky));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+}
+.news-body { padding: 20px; }
+.news-date { font-size: 0.72rem; color: var(--sky); font-weight: 600; margin-bottom: 8px; letter-spacing: 0.5px; }
+.news-title { font-weight: 700; color: var(--navy); font-size: 0.95rem; margin-bottom: 8px; line-height: 1.4; }
+.news-excerpt { font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; }
+.news-link { display: inline-block; margin-top: 12px; color: var(--sky); font-size: 0.82rem; font-weight: 600; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== BACK TO TOP ===== */
+#backToTop {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  width: 46px; height: 46px;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition);
+  border: none;
+}
+#backToTop.visible { opacity: 1; pointer-events: all; }
+#backToTop:hover { background: var(--sky); transform: translateY(-2px); }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-card { display: none; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .admissions-inner { grid-template-columns: 1fr; }
+  .form-card { position: static; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width: 768px) {
+  section { padding: 60px 16px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero { min-height: 80vh; }
+  .hero-title { font-size: 2rem; }
+  .academics-grid, .facilities-grid, .testimonials-grid, .news-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item:nth-child(1) { grid-column: span 2; }
+  .info-strip-inner { flex-direction: column; }
+  .strip-item { border-right: none; border-bottom: 1px solid var(--border); justify-content: flex-start; }
+  .vm-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width: 480px) {
+  .academics-grid, .facilities-grid, .testimonials-grid, .news-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item:nth-child(1) { grid-column: span 1; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  <div class="ann-inner">
+    <span class="ann-badge">🎉 NEW</span>
+    Admissions Open for 2026–27 Academic Year &nbsp;·&nbsp; Apply Now for Limited Seats &nbsp;·&nbsp; 📞 Call: 04255 254 237
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <span class="ann-badge">📅 EVENT</span>
+    Annual Day Celebration — April 15, 2026
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="#home" class="nav-logo">
+      <div class="logo-icon"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxIQEhUTEhMVFRUXFhcYFxgYFxUYGBUYFxgXFxUZFRcaHSggGhslGxgVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OGxAQGy0mICYuLTUyMDIwLTItNjI3Mi0uNTUtLy0tNTUrLS03Ly0tLzU1LS0vLy0tLy0tLS0tLS0tLf/AABEIAOEA4QMBEQACEQEDEQH/xAAcAAEAAQUBAQAAAAAAAAAAAAAABQIDBAYHAQj/xABEEAABAwIEAwUECAMGBQUAAAABAAIDBBEFEiExBkFREyJhcYEHMpHBI0JSYpKhsdEUcvAIFlOCouEzssLS8RUXNENj/8QAHAEBAAIDAQEBAAAAAAAAAAAAAAQGAwUHAgEI/8QAQhEAAQMCAwQHBwIDBwMFAAAAAQACAwQRBSExEkFRYQYTcYGRodEUIjJCscHwUuEVIzMHJDRicrLxJYKiFkNEU5L/2gAMAwEAAhEDEQA/AOGoi9ARF0/gn2N1VYGy1RNNEdQCPpXD+U+76oi6/gfstwqlAtTNmcPrTfSX/wAru7+SItspaGKIZYo2MHRjWtHwARFkIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIitT0zJBZ7GuB3Dmgg+hRFrGM+zfCqoHPSRMJ+tEBE4ePcsCfMFEXJ+M/YhNADJQvMzBr2brCQD7p2d+SIuRzROY4tc0tcDYggggjcEHYoioRERF6AiL6E9kPsvZTsZWVrA6d1nRxuGkQ3BI5v/REXXkRERERERERERERERERERERERERERERERERERERERERERERERc69qfs1ixON00DQyraLgjQS2+q/x6FEXzLUQOjc5j2lrmktcDoQQbEH1RFbRF1D2FcICsqjUytvFTkEA7Ol3b8N/giL6TRERERERERERERERERERERERERERERERERERERERERERERERERERFwj+0FwgGFuIRNtmIZNb7X1H/lb0CIuJoi+sPZBg4pcKphazpW9s7xMveb/AKMqItzRERERERERERERERERERERERERERERERERERERERERERERERERERFEcXYOK2jnpyL9pG4N/nAuw/iARF8a9meh+CIvtnDqYRRRxt0DGNYPANaAP0RFkIiIiIiIiIiIiIiIiIi8c4Dcr45waLkr6BfRYVRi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LMme8fJbaDBZn5vOyPNbTh/A9LFq4OlP3jp+EafG61UuLVD/AIcuxbeHCKePMi55rYKekjjFmMa0dAAP0WvfI95u4krYsjYwWaAFeXhe0RERERERERERERERERFYqaOOUWexrh4gFZGSvYbtJCxviY8WcAVr2IcDUsmrM0R+6bj8J+VlsIsWnZ8Xvdq102D0782+6eS1fEuBamK5jLZW+Gjvwn5FbWHF4X5O90+XitRPg07M2e8PPwWtTwOjOV7S09CCCtm17Xi7Tdap8bmGzhZdKwLBYKqihErATl0cNHDU7FViqqpYKpxYd/crXS0kU9KwPG7vWdwzgBojKA/Ox5aW3FnNIzB1+R+rr4LDW1ntIaSLEXus1DReylwBuDa3mp1QFsERERERFapJhIxjxqHNa4HqCAQiK6iIiIiLExLD2VDOzkuWkgkA2vZZYZnQu226rFNC2Zuw/RVUVDHCMsbGtHgP1K+STPkN3m6+xwsjFmCyyVjWRERERERERERERERERERERERERERERERYtdh8U4yysa4eI1HkVlimkiN2GyxSwxyizxdVUFG2CNsbL5W7X1XyWV0ry92pX2KJsTAxugWQsayIiIiIiLVP75wf4jfiiLz2V4qKrCqV4NyyMRO8HRDJr4kAH1RFtiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIo7iLFG0lLNUOtaKNz9eZA7o9TYeqIvjb+Ol+274oi6v/Z+4sEEz6GV1mzHNFfYSAaj1H6Ii+g0RERERERERERERERERERERERERERERERERERERERERERERERERERcY/tCcWBkTaCN3efZ8tuTR7rT5nX0RFwNEVcUrmODmktc0ggg2IINwQeRuiL6b9lPtHjxKIQzuDatgsQdO1A+uzx6hEXRURERERERERERERERERERERERERERERERERERERERERERERERaf7RePIcJhJJD6hwPZRX1J+07o0Ii+VsUxCSplfNM4vkkcXOceZPy5AdAiLFRERFcp53RuD2OLXNN2uaSCCNiCNkRdo4I9uBYGxYi0utp2zAM3+dnPzCIuv4HxRRVoBpqiOQn6ocA/wBWHvfkiKYRERERERERERERERERERERERERERERERERERERERFHYvjtLSNzVE8cQtfvuAJHg3c+gRFynjP24xMBjw9md23avFmjxa3d3rZEXDcTxGWpkdLPI6SRxu5zjcn9h4DREWKiIiIiIiIiKqPceYRF9O+yv/47P65BEXRERERERERERERERERERERERERERERERERERERajx//AMCT+VEXyniP/Ff/ADFEWMiIiIiIiL//2Q==" alt=""></div>
+      <div class="logo-text">
+        <div class="logo-name">Blue Bird Matric Hr. Sec. School</div>
+        <div class="logo-sub">ப்ளூ பேர்ட் மெட்ரிக் மேல்நிலைப்பள்ளி · Palladam</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#academics">Academics</a>
+      <a href="#facilities">Facilities</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a href="#admissions" class="nav-cta">Apply Now →</a>
+    </div>
+    <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+  <a href="#about" onclick="document.getElementById('mobileMenu').classList.remove('open')">About</a>
+  <a href="#academics" onclick="document.getElementById('mobileMenu').classList.remove('open')">Academics</a>
+  <a href="#facilities" onclick="document.getElementById('mobileMenu').classList.remove('open')">Facilities</a>
+  <a href="#gallery" onclick="document.getElementById('mobileMenu').classList.remove('open')">Gallery</a>
+  <a href="#admissions" onclick="document.getElementById('mobileMenu').classList.remove('open')">Admissions</a>
+  <a href="#contact" onclick="document.getElementById('mobileMenu').classList.remove('open')">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge">⭐ State Board · Est. 1990s · Palladam</div>
+      <h1 class="hero-title">Blue Bird Matriculation<br>Higher Secondary School</h1>
+      <p class="hero-title-tamil">ப்ளூ பேர்ட் மெட்ரிக் மேல்நிலைப்பள்ளி</p>
+      <p class="hero-tagline"><span>Excellence in Education</span> & Character Building — Shaping Tomorrow's Leaders in the Heart of Palladam, Tamil Nadu.</p>
+      <div class="hero-actions">
+        <a href="#admissions" class="btn-primary">📋 Apply for Admission</a>
+        <a href="#facilities" class="btn-outline">🏫 Explore Campus</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">30+</div>
+          <div class="hero-stat-label">Years of Excellence</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">1200+</div>
+          <div class="hero-stat-label">Students Enrolled</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">98%</div>
+          <div class="hero-stat-label">Board Pass Rate</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">80+</div>
+          <div class="hero-stat-label">Qualified Faculty</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">📌 School Information</div>
+      <div class="hero-info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Location</div>
+          <div class="info-val">Palladam, Tamil Nadu 641664</div>
+        </div>
+      </div>
+      <div class="hero-info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <div class="info-label">Phone Number</div>
+          <div class="info-val"><a href="tel:04255254237">04255 254 237</a></div>
+        </div>
+      </div>
+      <div class="hero-info-item">
+        <div class="info-icon">🕒</div>
+        <div>
+          <div class="info-label">School Hours</div>
+          <div class="info-val">Mon–Sat · 8:30 AM – 4:00 PM</div>
+        </div>
+      </div>
+      <div class="hero-info-item">
+        <div class="info-icon">🎓</div>
+        <div>
+          <div class="info-label">Board Affiliation</div>
+          <div class="info-val">Tamil Nadu State Board<br>Matriculation</div>
+        </div>
+      </div>
+      <div style="margin-top: 20px;">
+        <a href="#admissions" class="btn-primary" style="width:100%; justify-content:center; font-size:0.87rem;">🎯 Enquire for Admission</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-strip-inner">
+    <div class="strip-item">
+      <div class="strip-icon">📍</div>
+      <div>
+        <div class="strip-text-label">Address</div>
+        <div class="strip-text-val">X7XP+2FG, Palladam, TN 641664</div>
+      </div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">📞</div>
+      <div>
+        <div class="strip-text-label">Phone</div>
+        <div class="strip-text-val"><a href="tel:04255254237" style="color:var(--navy);">04255 254 237</a></div>
+      </div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">🕒</div>
+      <div>
+        <div class="strip-text-label">Office Hours</div>
+        <div class="strip-text-val">Open · Closes 4:00 PM</div>
+      </div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">🎓</div>
+      <div>
+        <div class="strip-text-label">Admissions</div>
+        <div class="strip-text-val" style="color:var(--sky); font-weight:700;">Open for 2026–27 ✅</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">About Us</span>
+      <h2 class="section-title">Nurturing Minds,<br>Shaping Futures</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Blue Bird Matriculation Higher Secondary School has been a cornerstone of quality education in Palladam, providing holistic development through academic rigor, co-curricular excellence, and strong values.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80" alt="Blue Bird School Campus" style="width:100%;height:480px;object-fit:cover;">
+        <div class="about-badge-overlay">
+          <div class="about-badge-num">30+</div>
+          <div class="about-badge-text">Years of Academic<br>Excellence</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.8;margin-bottom:20px;">
+          Founded with a vision to deliver quality education accessible to every child in Palladam, Blue Bird Matric Higher Secondary School has grown into one of the region's most trusted educational institutions. We combine traditional values with modern teaching methodologies.
+        </p>
+        <div class="vm-grid" style="grid-template-columns:1fr;">
+          <div class="vm-card vision" style="padding:22px;margin-bottom:14px;">
+            <div class="vm-icon">🔭</div>
+            <div class="vm-title">Our Vision</div>
+            <div class="vm-text">To be a premier institution that empowers every student with knowledge, values, and skills to become a responsible global citizen.</div>
+          </div>
+          <div class="vm-card mission" style="padding:22px;">
+            <div class="vm-icon">🎯</div>
+            <div class="vm-title">Our Mission</div>
+            <div class="vm-text">To provide a nurturing, inclusive, and innovative learning environment that inspires academic excellence and character development in every learner.</div>
+          </div>
+        </div>
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">⚖️</div>
+            <div>
+              <div class="value-name">Discipline</div>
+              <div class="value-desc">Foundation of success</div>
+            </div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">📚</div>
+            <div>
+              <div class="value-name">Knowledge</div>
+              <div class="value-desc">Power to transform</div>
+            </div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">💎</div>
+            <div>
+              <div class="value-name">Integrity</div>
+              <div class="value-desc">Character above all</div>
+            </div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">💡</div>
+            <div>
+              <div class="value-name">Innovation</div>
+              <div class="value-desc">Forward thinking</div>
+            </div>
+          </div>
+        </div>
+        <div class="principal-card" style="margin-top:20px;">
+          <div class="principal-avatar">👨‍🏫</div>
+          <div>
+            <div class="principal-quote">"At Blue Bird, we believe every child carries a unique potential. Our mission is to discover, nurture, and celebrate that potential in an environment of warmth, discipline, and academic excellence."</div>
+            <div class="principal-name">Mr. / Mrs. [Principal Name]</div>
+            <div class="principal-role">Principal, Blue Bird Matric Hr. Sec. School</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMICS -->
+<section id="academics" class="academics">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">Academics</span>
+      <h2 class="section-title">A Curriculum Built for<br>Academic Excellence</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Aligned with the Tamil Nadu State Board, our curriculum blends conceptual learning with practical exploration across all grade levels.</p>
+    </div>
+    <div class="grade-tabs reveal">
+      <div class="grade-tab active">All Grades</div>
+      <div class="grade-tab">Primary (I–V)</div>
+      <div class="grade-tab">Middle (VI–VIII)</div>
+      <div class="grade-tab">High School (IX–X)</div>
+      <div class="grade-tab">Higher Secondary (XI–XII)</div>
+    </div>
+    <div class="academics-grid">
+      <div class="dept-card reveal">
+        <div class="dept-icon">🔬</div>
+        <div class="dept-name">Science Stream</div>
+        <div class="dept-desc">Physics, Chemistry, Biology & Mathematics with state-of-the-art lab sessions and competitive exam preparation.</div>
+      </div>
+      <div class="dept-card reveal">
+        <div class="dept-icon">📊</div>
+        <div class="dept-name">Commerce Stream</div>
+        <div class="dept-desc">Accountancy, Economics, Business Studies & Computer Applications with industry-aligned learning.</div>
+      </div>
+      <div class="dept-card reveal">
+        <div class="dept-icon">🗣️</div>
+        <div class="dept-name">Languages</div>
+        <div class="dept-desc">Tamil, English, Hindi & other languages taught with emphasis on communication, grammar, and literature.</div>
+      </div>
+      <div class="dept-card reveal">
+        <div class="dept-icon">🌱</div>
+        <div class="dept-name">Primary Education</div>
+        <div class="dept-desc">Play-based, activity-rich foundation learning for Classes I–V with focus on numeracy and literacy.</div>
+      </div>
+      <div class="dept-card reveal">
+        <div class="dept-icon">🧮</div>
+        <div class="dept-name">Mathematics</div>
+        <div class="dept-desc">Conceptual and applied mathematics from foundational arithmetic to advanced calculus and statistics.</div>
+      </div>
+      <div class="dept-card reveal">
+        <div class="dept-icon">💻</div>
+        <div class="dept-name">Computer Science</div>
+        <div class="dept-desc">Programming, digital literacy, and computer applications integrated from middle school onwards.</div>
+      </div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--navy),#0e5a9a);border-radius:var(--radius-lg);padding:36px;margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;" class="reveal">
+      <div>
+        <h3 style="color:var(--gold-light);font-size:1.3rem;font-weight:800;margin-bottom:12px;">Our Teaching Methodology</h3>
+        <p style="color:rgba(255,255,255,0.8);font-size:0.9rem;line-height:1.75;">We combine traditional board-based instruction with smart classroom technology, project-based learning, and student-centered activities to build deep conceptual understanding.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <span style="background:rgba(255,255,255,0.1);color:var(--white);padding:8px 16px;border-radius:30px;font-size:0.8rem;font-weight:600;border:1px solid rgba(255,255,255,0.2);">📲 Smart Classrooms</span>
+        <span style="background:rgba(255,255,255,0.1);color:var(--white);padding:8px 16px;border-radius:30px;font-size:0.8rem;font-weight:600;border:1px solid rgba(255,255,255,0.2);">🔬 Practical Labs</span>
+        <span style="background:rgba(255,255,255,0.1);color:var(--white);padding:8px 16px;border-radius:30px;font-size:0.8rem;font-weight:600;border:1px solid rgba(255,255,255,0.2);">📖 Project Learning</span>
+        <span style="background:rgba(255,255,255,0.1);color:var(--white);padding:8px 16px;border-radius:30px;font-size:0.8rem;font-weight:600;border:1px solid rgba(255,255,255,0.2);">🏆 Exam Coaching</span>
+        <span style="background:rgba(255,255,255,0.1);color:var(--white);padding:8px 16px;border-radius:30px;font-size:0.8rem;font-weight:600;border:1px solid rgba(255,255,255,0.2);">🎭 Co-curricular</span>
+        <span style="background:rgba(255,255,255,0.1);color:var(--white);padding:8px 16px;border-radius:30px;font-size:0.8rem;font-weight:600;border:1px solid rgba(255,255,255,0.2);">🌐 Digital Learning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">Facilities</span>
+      <h2 class="section-title">World-Class Infrastructure<br>for Modern Learning</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Our campus is equipped with modern facilities to support academic, physical, and creative development of every student.</p>
+    </div>
+    <div class="facilities-grid">
+      <div class="facility-card reveal">
+        <div class="facility-img"><span>📱</span></div>
+        <div class="facility-body">
+          <div class="facility-name">Smart Classrooms</div>
+          <div class="facility-desc">Interactive digital boards, projectors, and multimedia tools for engaging, technology-driven lessons.</div>
+        </div>
+      </div>
+      <div class="facility-card reveal">
+        <div class="facility-img" style="background:linear-gradient(135deg,#0e5a9a,var(--sky));"><span>🔬</span></div>
+        <div class="facility-body">
+          <div class="facility-name">Science Laboratories</div>
+          <div class="facility-desc">Fully equipped Physics, Chemistry, and Biology labs with modern instruments for hands-on experiments.</div>
+        </div>
+      </div>
+      <div class="facility-card reveal">
+        <div class="facility-img" style="background:linear-gradient(135deg,#1a5276,#2980b9);"><span>💻</span></div>
+        <div class="facility-body">
+          <div class="facility-name">Computer Lab</div>
+          <div class="facility-desc">High-speed internet-connected computers for digital literacy, programming, and project work.</div>
+        </div>
+      </div>
+      <div class="facility-card reveal">
+        <div class="facility-img" style="background:linear-gradient(135deg,#154360,var(--sky-light));"><span>📚</span></div>
+        <div class="facility-body">
+          <div class="facility-name">Central Library</div>
+          <div class="facility-desc">Thousands of books, journals, reference materials, and quiet reading spaces for academic enrichment.</div>
+        </div>
+      </div>
+      <div class="facility-card reveal">
+        <div class="facility-img" style="background:linear-gradient(135deg,#0a3d62,#1b8fd4);"><span>⚽</span></div>
+        <div class="facility-body">
+          <div class="facility-name">Sports & Playground</div>
+          <div class="facility-desc">Large playground, cricket, football, volleyball, kabaddi, and dedicated athletics space for physical education.</div>
+        </div>
+      </div>
+      <div class="facility-card reveal">
+        <div class="facility-img" style="background:linear-gradient(135deg,#072d47,#0e4f7f);"><span>🚌</span></div>
+        <div class="facility-body">
+          <div class="facility-name">Transport Facility</div>
+          <div class="facility-desc">Comfortable, GPS-tracked school buses covering major routes around Palladam and surrounding areas.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section id="admissions" class="admissions">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">Admissions 2026–27</span>
+      <h2 class="section-title">Begin Your Child's Journey<br>to Excellence</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Admissions are open for all classes. Simple 4-step process designed for your convenience. Limited seats — apply early.</p>
+    </div>
+    <div class="admissions-inner">
+      <div>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Submit Enquiry Form</div>
+              <div class="step-desc">Fill out the online enquiry form or visit us in person with your child's basic details and class applying for.</div>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Document Verification</div>
+              <div class="step-desc">Submit required documents for initial verification and confirm eligibility for the desired class.</div>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">Interaction & Assessment</div>
+              <div class="step-desc">A brief, friendly interaction session with the student and parent/guardian to understand the child's background.</div>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-title">Confirm Admission</div>
+              <div class="step-desc">Pay the fees, collect your admission kit, and welcome your child into the Blue Bird family!</div>
+            </div>
+          </div>
+        </div>
+        <div class="docs-list reveal">
+          <div class="docs-title">📋 Required Documents</div>
+          <div class="doc-item">Birth Certificate (Original + Photocopy)</div>
+          <div class="doc-item">Previous School Transfer Certificate (TC)</div>
+          <div class="doc-item">Previous Year's Mark Sheet / Progress Report</div>
+          <div class="doc-item">Aadhaar Card (Child + Parent)</div>
+          <div class="doc-item">Community & Caste Certificate (if applicable)</div>
+          <div class="doc-item">4 Passport-size Photographs of the Student</div>
+          <div class="doc-item">Parent's ID Proof & Address Proof</div>
+        </div>
+      </div>
+      <div class="form-card reveal">
+        <div class="form-title">📝 Admission Enquiry</div>
+        <div class="form-sub">Fill in details and our team will contact you within 24 hours.</div>
+        <form id="admissionForm" onsubmit="handleFormSubmit(event)">
+          <div class="form-group">
+            <label>Student Name *</label>
+            <input type="text" placeholder="Enter student's full name" required>
+          </div>
+          <div class="form-group">
+            <label>Parent / Guardian Name *</label>
+            <input type="text" placeholder="Enter parent's name" required>
+          </div>
+          <div class="form-group">
+            <label>Mobile Number *</label>
+            <input type="tel" placeholder="Enter mobile number" required pattern="[0-9]{10}">
+          </div>
+          <div class="form-group">
+            <label>Class Applying For *</label>
+            <select required>
+              <option value="">Select Class</option>
+              <option>Class I</option>
+              <option>Class II</option>
+              <option>Class III</option>
+              <option>Class IV</option>
+              <option>Class V</option>
+              <option>Class VI</option>
+              <option>Class VII</option>
+              <option>Class VIII</option>
+              <option>Class IX</option>
+              <option>Class X</option>
+              <option>Class XI – Science</option>
+              <option>Class XI – Commerce</option>
+              <option>Class XII – Science</option>
+              <option>Class XII – Commerce</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message / Additional Information</label>
+            <textarea placeholder="Any special requirements or questions?"></textarea>
+          </div>
+          <button type="submit" class="form-submit">🎯 Submit Enquiry</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          ✅ Thank you! Your enquiry has been received.<br>We'll contact you within 24 hours.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">Gallery</span>
+      <h2 class="section-title">Life at Blue Bird School</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Glimpses of our vibrant campus life — from classrooms to celebrations, sports to science.</p>
+    </div>
+    <div class="gallery-filters reveal">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Campus</button>
+      <button class="filter-btn">Events</button>
+      <button class="filter-btn">Sports</button>
+      <button class="filter-btn">Celebrations</button>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal" style="background:linear-gradient(135deg,#0a3d62,#1b8fd4);">
+        <span class="gallery-emoji">🏫</span>
+        <div class="gallery-overlay"><div class="gallery-caption">📍 School Campus — Main Building</div></div>
+      </div>
+      <div class="gallery-item reveal" style="background:linear-gradient(135deg,#1a5276,#2e86c1);">
+        <span class="gallery-emoji">🔬</span>
+        <div class="gallery-overlay"><div class="gallery-caption">🔬 Science Lab Session</div></div>
+      </div>
+      <div class="gallery-item reveal" style="background:linear-gradient(135deg,#154360,#5dade2);">
+        <span class="gallery-emoji">📚</span>
+        <div class="gallery-overlay"><div class="gallery-caption">📚 Library Reading Hour</div></div>
+      </div>
+      <div class="gallery-item reveal" style="background:linear-gradient(135deg,#0e4f7f,#85c1e9);">
+        <span class="gallery-emoji">⚽</span>
+        <div class="gallery-overlay"><div class="gallery-caption">⚽ Sports Day Events</div></div>
+      </div>
+      <div class="gallery-item reveal" style="background:linear-gradient(135deg,#0a3d62,#48c9b0);">
+        <span class="gallery-emoji">🎭</span>
+        <div class="gallery-overlay"><div class="gallery-caption">🎭 Annual Day Celebration</div></div>
+      </div>
+      <div class="gallery-item reveal" style="background:linear-gradient(135deg,#072d47,#1abc9c);">
+        <span class="gallery-emoji">💻</span>
+        <div class="gallery-overlay"><div class="gallery-caption">💻 Computer Lab Class</div></div>
+      </div>
+      <div class="gallery-item reveal" style="background:linear-gradient(135deg,#1a4f6e,#2980b9);">
+        <span class="gallery-emoji">🎨</span>
+        <div class="gallery-overlay"><div class="gallery-caption">🎨 Art & Craft Exhibition</div></div>
+      </div>
+      <div class="gallery-item reveal" style="background:linear-gradient(135deg,#0a3d62,#f0a500);">
+        <span class="gallery-emoji">🏆</span>
+        <div class="gallery-overlay"><div class="gallery-caption">🏆 Prize Distribution Ceremony</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">Testimonials</span>
+      <h2 class="section-title">What Parents & Students Say</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote-icon">"</div>
+        <div class="testimonial-text">My daughter's academic performance has improved significantly since joining Blue Bird. The teachers are dedicated and the school environment is excellent. We are proud parents!</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩</div>
+          <div>
+            <div class="author-name">Mrs. Kavitha Selvam</div>
+            <div class="author-role">Parent of Class IX Student</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote-icon">"</div>
+        <div class="testimonial-text">Blue Bird gave my son not just education, but values and confidence. He scored 98% in his board exams and we credit the entire teaching staff for this achievement.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">👨</div>
+          <div>
+            <div class="author-name">Mr. Rajendran Pillai</div>
+            <div class="author-role">Parent of Class XII Alumni</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote-icon">"</div>
+        <div class="testimonial-text">The smart classrooms and science labs here are amazing. I love coming to school every day. Our teachers make learning fun and meaningful. Blue Bird is the best!</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">👦</div>
+          <div>
+            <div class="author-name">Arjun Murugesan</div>
+            <div class="author-role">Class XI Science Student</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS & EVENTS -->
+<section class="news" style="background:var(--off-white);">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">News & Events</span>
+      <h2 class="section-title">Latest Updates from<br>Blue Bird</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="news-grid">
+      <div class="news-card reveal">
+        <div class="news-img" style="background:linear-gradient(135deg,var(--navy),var(--sky));">🎓</div>
+        <div class="news-body">
+          <div class="news-date">March 15, 2026</div>
+          <div class="news-title">Admissions Open for 2026–27 Academic Year</div>
+          <div class="news-excerpt">Blue Bird Matric School is now accepting applications for all classes. Limited seats available. Early application recommended.</div>
+          <a class="news-link" href="#admissions">Apply Now →</a>
+        </div>
+      </div>
+      <div class="news-card reveal">
+        <div class="news-img" style="background:linear-gradient(135deg,#072d47,var(--sky-light));">🏆</div>
+        <div class="news-body">
+          <div class="news-date">April 15, 2026</div>
+          <div class="news-title">Annual Day Celebration 2026</div>
+          <div class="news-excerpt">Our grand Annual Day celebration will feature cultural performances, prize distribution, and a keynote address. All parents cordially invited.</div>
+          <a class="news-link" href="#contact">Get Details →</a>
+        </div>
+      </div>
+      <div class="news-card reveal">
+        <div class="news-img" style="background:linear-gradient(135deg,#0e4f7f,var(--gold));">📊</div>
+        <div class="news-body">
+          <div class="news-date">March 01, 2026</div>
+          <div class="news-title">Outstanding Board Exam Results 2025</div>
+          <div class="news-excerpt">Blue Bird students achieved an outstanding 98% overall pass rate in Tamil Nadu State Board exams, with 24 students scoring above 90%.</div>
+          <a class="news-link" href="#about">Read More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">Contact Us</span>
+      <h2 class="section-title">We're Here to Help You</h2>
+      <div class="divider" style="background:linear-gradient(90deg,var(--sky-light),var(--gold));"></div>
+      <p class="section-sub">Reach out for admissions, enquiries, or any information about our school.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Address</div>
+            <div class="contact-item-val">X7XP+2FG, Palladam,<br>Tamil Nadu 641664, India</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-item-label">Phone Number</div>
+            <div class="contact-item-val"><a href="tel:04255254237">04255 254 237</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕒</div>
+          <div>
+            <div class="contact-item-label">Office Hours</div>
+            <div class="contact-item-val">Monday – Saturday<br>8:30 AM to 4:00 PM</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🎓</div>
+          <div>
+            <div class="contact-item-label">Admissions</div>
+            <div class="contact-item-val" style="color:var(--gold-light);">Open for 2026–27 ✅<br><span style="font-size:0.82rem;color:rgba(255,255,255,0.5);">Limited seats available</span></div>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <a href="https://maps.google.com/?q=Blue+Bird+Matric+School+Palladam" target="_blank" class="btn-contact primary-contact">
+            🗺️ Get Directions
+          </a>
+          <a href="tel:04255254237" class="btn-contact outline-contact">
+            📞 Call Now
+          </a>
+          <a href="sms:+9104255254237" class="btn-contact outline-contact">
+            💬 Send Message
+          </a>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius);padding:20px;margin-top:10px;">
+          <div style="font-size:0.8rem;color:var(--gold-light);font-weight:700;margin-bottom:10px;">📥 DOWNLOAD BROCHURE</div>
+          <p style="font-size:0.83rem;color:rgba(255,255,255,0.6);margin-bottom:14px;">Get detailed information about our programs, fees, and campus in our school brochure.</p>
+          <button onclick="alert('Brochure download will be available soon! Please call us at 04255 254 237 for information.')" style="background:var(--gold);color:var(--navy-dark);border:none;padding:10px 20px;border-radius:8px;font-weight:700;font-size:0.85rem;cursor:pointer;">📄 Download Brochure</button>
+        </div>
+      </div>
+      <div class="map-embed reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31437.65!2d77.055!3d11.000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba9c5a5a5a5a5a5%3A0x1!2sPalladam%2C+Tamil+Nadu+641664!5e0!3m2!1sen!2sin!4v1"
+          allowfullscreen=""
+          loading="lazy"
+          title="Blue Bird School Location"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:44px;height:44px;background:linear-gradient(135deg,var(--sky-light),var(--gold));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🐦</div>
+        <div>
+          <div class="footer-logo-name">Blue Bird Matric Hr. Sec. School</div>
+          <div class="footer-logo-sub">ப்ளூ பேர்ட் மெட்ரிக் மேல்நிலைப்பள்ளி</div>
+        </div>
+      </div>
+      <div class="footer-desc">Committed to nurturing young minds with academic excellence, values, and modern learning. Serving Palladam and surrounding communities since the 1990s.</div>
+      <div class="footer-social">
+        <div class="social-btn" title="Facebook">📘</div>
+        <div class="social-btn" title="YouTube">▶️</div>
+        <div class="social-btn" title="WhatsApp">💬</div>
+        <div class="social-btn" title="Instagram">📸</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <div class="footer-links">
+        <a href="#about">About the School</a>
+        <a href="#academics">Academics</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#admissions">Admissions</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Academics</div>
+      <div class="footer-links">
+        <a href="#academics">Primary School (I–V)</a>
+        <a href="#academics">Middle School (VI–VIII)</a>
+        <a href="#academics">High School (IX–X)</a>
+        <a href="#academics">Higher Secondary (XI–XII)</a>
+        <a href="#academics">Science Stream</a>
+        <a href="#academics">Commerce Stream</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact Info</div>
+      <div class="footer-links">
+        <a href="tel:04255254237">📞 04255 254 237</a>
+        <a href="#contact">📍 Palladam, TN 641664</a>
+        <a href="#contact">🕒 Mon–Sat, 8:30AM–4PM</a>
+      </div>
+      <div style="margin-top:20px;background:rgba(27,143,212,0.12);border:1px solid rgba(27,143,212,0.2);border-radius:10px;padding:16px;">
+        <div style="color:var(--gold-light);font-weight:700;font-size:0.8rem;margin-bottom:6px;">🎓 ADMISSIONS OPEN</div>
+        <div style="color:rgba(255,255,255,0.7);font-size:0.78rem;margin-bottom:12px;">2026–27 Academic Year<br>Limited seats available</div>
+        <a href="#admissions" style="background:var(--gold);color:var(--navy-dark);padding:8px 16px;border-radius:7px;font-weight:700;font-size:0.8rem;display:inline-block;">Apply Now →</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Blue Bird Matriculation Higher Secondary School, Palladam, Tamil Nadu.</div>
+    <div>Designed with ❤️ for Academic Excellence</div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+// ===== SCROLL REVEAL =====
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ===== BACK TO TOP =====
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  backToTop.classList.toggle('visible', window.scrollY > 400);
+});
+
+// ===== GRADE TABS =====
+document.querySelectorAll('.grade-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.grade-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// ===== GALLERY FILTERS =====
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// ===== FORM SUBMIT =====
+function handleFormSubmit(e) {
+  e.preventDefault();
+  const form = document.getElementById('admissionForm');
+  const success = document.getElementById('formSuccess');
+  form.style.display = 'none';
+  success.style.display = 'block';
+  setTimeout(() => {
+    form.style.display = 'block';
+    success.style.display = 'none';
+    form.reset();
+  }, 5000);
+}
+
+// ===== STICKY NAV SHADOW =====
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.navbar');
+  nav.style.boxShadow = window.scrollY > 20
+    ? '0 4px 30px rgba(10,61,98,0.35)'
+    : '0 2px 24px rgba(10,61,98,0.22)';
+});
+</script>
+</body>
+</html>
